@@ -1,0 +1,47 @@
+<!-- templates/product_detail.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product.name }}</title>
+</head>
+<body>
+    <h1>{{ product.name }}</h1>
+
+    {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+    {% endif %}
+
+    <p>{{ product.description }}</p>
+    <p>Цена: ${{ product.price }}</p>
+    <p>Пол: {{ product.gender }}</p>
+    <p>Категория: {{ product.category.name }}</p>
+    <p>Бренд: {{ product.brand.name }}</p>
+    <p>Размеры: {% for size in product.sizes.all %}{{ size.name }} {% endfor %}</p>
+    <p>Цвета: {% for color in product.colors.all %}{{ color.name }} {% endfor %}</p>
+
+
+    <a href="{% url 'product' %}">Назад к списку продуктов</a>
+
+    <h2>Комментарии:</h2>
+    <div class="comments">
+        {% for comment in comments %}
+            <p>{{ comment.text }} - {{ comment.user.username }} - {{ comment.created_at }}</p>
+        {% endfor %}
+    </div>
+
+    <!-- Форма для добавления комментария -->
+    <form method="post" action="{% url 'product_detail' product_id=product.id %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Оставить комментарий</button>
+    </form>
+
+
+
+
+</body>
+</html>
+

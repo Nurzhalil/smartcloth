@@ -1,0 +1,35 @@
+ {% load static %}
+  <header>
+    <div id="logo">
+      <!-- Надпись "SmartCloth" вместо логотипа -->
+      <h1>SMARTCLOTH</h1>
+    </div>
+
+    <nav>
+      <a class="link" href="{% url 'home' %}">Home</a>
+      <a class="link" href="{% url 'product' %}">Catalog</a>
+      <a class="link" href="{% url 'about_us' %}">About Us</a>
+      <a class="link" href="{% url 'contacts' %}">Contacts</a>
+    </nav>
+
+      <!-- Увеличенное поле поиска -->
+      <form action="{% url 'search' %}" method="GET" class="search-container" role="search">
+                <input class="form-input" name="q" type="search" type="text" placeholder="Search"
+                       aria-label="Поиск">
+                <button class="form-button" type="submit">Search</button>
+            </form>
+
+
+    <div id="account">
+      <!-- Иконка для аккаунта -->
+      <a href="{% url 'sign_up' %}"><img src="{% static 'img/account.svg' %}" alt="Account"></a>
+
+    </div>
+
+    <div id="cart">
+      <!-- Иконка для корзины -->
+      <a href="{% url 'cart' %}"><img src="{% static 'img/basket.svg' %}"alt="Cart"></a>
+    </div>
+  </header>
+
+

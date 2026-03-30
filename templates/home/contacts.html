@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{% static 'home/contacts.css' %}">
+    <link rel="stylesheet" href="{% static 'header_and_footer/footer.css' %}">
+    <link rel="stylesheet" href="{% static 'header_and_footer/header.css' %}">
+    <title>Contacts</title>
+</head>
+<body>
+ {% include 'header_and_footer/header.html' %}
+    <div class="contacts-container">
+        <div class="contact-form">
+            <h2>Contact Us</h2>
+            <form class="form-container">
+                <label for="firstName">First Name:</label>
+                <input type="text" id="firstName" name="firstName" required>
+
+                <label for="lastName">Last Name:</label>
+                <input type="text" id="lastName" name="lastName" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="4" required></textarea>
+
+                <button type="submit">Submit</button>
+            </form>
+        </div>
+
+        <div class="contact-info">
+            <h2>Contact Information</h2>
+            <div class="contact-details">
+                <div class="contact-item">
+                    <img src="{% static 'img/contacts/phone.svg' %}" alt="Phone Icon">
+                    <p>Phone: +1 234 567 890</p>
+                </div>
+
+                <div class="contact-item">
+                    <img src="{% static 'img/contacts/email.svg' %}"" alt="Email Icon">
+                    <p>Email: info@example.com</p>
+                </div>
+
+                <div class="contact-item">
+                    <img src="{% static 'img/contacts/home.svg' %}"" alt="Address Icon">
+                    <p>123 Main Street, City, Country</p>
+                </div>
+
+                <div class="contact-item">
+                    <img src="{% static 'img/contacts/clock.svg' %}"" alt="Clock Icon">
+                    <p>Working Hours: Mon-Fri, 9 AM - 5 PM</p>
+                </div>
+            </div>
+        </div>
+    </div>
+ {% include 'header_and_footer/footer.html' %}
+</body>
+</html>

@@ -1,0 +1,50 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'home/about_us.css' %}">
+    <link rel="stylesheet" href="{% static 'header_and_footer/footer.css' %}">
+    <link rel="stylesheet" href="{% static 'header_and_footer/header.css' %}">
+    <title>About us</title>
+</head>
+<body>
+    {% include 'header_and_footer/header.html' %}
+ <div class="first-section">
+        <div class="centered-content1">
+            <h1>About Smartcloth</h1>
+            <p>Delivering insights into human body
+
+         Creating interactions with external world
+
+         – through the clothes you wear</p>
+        </div>
+    </div>
+
+    <div class="second-section">
+        <div class="centered-content2">
+            <img src="{% static 'img/main1.jpeg' %}" alt="About Us Image">
+            <div class="text">
+            <h3>Making Clothes Smarter – a nanometer at a time</h3>
+            <p>AiQ is regarded as a pioneer in the smart clothing industry. Starting as the Innovation Group within KingsMetal Fiber, a leader in stainless steel fiber based woven fabric for specialty glass applications such as automotive glass.</p>
+        </div>
+        </div>
+    </div>
+    <div class="third-section">
+        <div class="centered-content3">
+            <img src="{% static 'img/tech.jpeg' %}" alt="About Us Image">
+            <div class="text">
+            <h3>Body Sensor Networks – the next frontier for semiconductors</h3>
+            <p>The phenomenal growth in IoT ecosystem has brought out several hundreds of types of tiny low power sensors that can sense a variety of status & activity fuelling the M2M and IOT industries.
+
+However, when it comes to sensing the human condition & activity in a non-invasive manner, there is still a long way to go in the development of appropriate technologies and regulatory frameworks.
+
+When fully evolved, we can expect to see a complete paradigm shift in the healthcare industry aided by advances in big data, machine learning leveraging the physiological data that is continuously acquired by the sensors.</p>
+        </div>
+        </div>
+    </div>
+
+  {% include 'header_and_footer/footer.html' %}
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="static/header_and_footer/header.css">
+    <link rel="stylesheet" href="static/home/home.css">
+    <link rel="stylesheet" href="static/header_and_footer/footer.css">
+    <title>Home</title>
+</head>
+<body>
+    {% include 'header_and_footer/header.html' %}
+<div class="main-content">
+    <section class="hero-section">
+        <img src="static/img/main1.png" alt="Онлайн магазин одежды">
+        <div class="hero-text">
+            <h1>Fashion, Functionality & Future</h1>
+            <p>Smart clothing is the next evolutionary step in wearable devices.</p>
+        </div>
+    </section>
+
+    <!-- Секция с текстом после прокрутки -->
+    <section class="scroll-text">
+        <div class="scroll-text-container">
+            <p class="title">Smartcloth Philosophy</p>
+            <p class="text-rectangle" id="text">Our philosophy on Smart Clothing is “Smart Inside Out”, which defines the perfectly seamless integration of technology and apparel. Innovation forms the core of AiQ Smart Clothing
+                <Inc class="text">AiQ Smart Clothing Inc. is where electronics merge with textiles to create fashionable, functional, comfortable solutions to meet your everyday needs; whether it’s in sports & fitness, outdoor & leisure, home & leisure, home care & health care. We have the drive and capability to make Smart Clothing concepts into reality.</Inc></p>
+        </div>
+    </section>
+
+    <section class="scroll-catalog">
+        <div class="scroll-catalog-container">
+            <h2>Products & Services</h2>
+            <div class="image-caption-container">
+          <div class="img-container">
+        <img src="static/img/bioman.svg" alt="Описание изображения 1">
+        <p>Bioman+</p>
+         </div>
+                <div class="img-container">
+        <img src="static/img/s.svg" alt="Описание изображения 2">
+        <p>Synertial</p>
+                </div>
+                    <div class="img-container">
+        <img src="static/img/cable.svg" alt="Описание изображения 2">
+        <p>Textile Cables</p>
+                    </div>
+                        <div class="img-container">
+        <img src="static/img/Tags.svg" alt="Описание изображения 2">
+        <p>RFID Laundry Tags</p>
+                            </div>
+    </div>
+            <a href="{% url 'product' %}">More details</a>
+</div>
+
+
+        </div>
+    </section>
+
+</div>
+
+    {% include 'header_and_footer/footer.html' %}
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!-- profiles/templates/profiles/profile.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .profile-picture {
+            max-width: 100%;
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+        p {
+            margin-bottom: 16px;
+        }
+        .edit-profile-link {
+            margin-top: 10px;
+            text-align: center;
+        }
+        .edit-profile-link a {
+            color: #4CAF50;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+  <div class="container">
+      {% if user.profile.profile_picture %}
+    <img src="{{ user.profile.profile_picture.url }}" alt="Profile Picture" class="profile-picture">
+      {% endif %}
+    <h2>{{ user.username }}</h2>
+
+    {% if user.profile.address %}
+        <label for="address">Address:</label>
+        <p>{{ user.profile.address }}</p>
+    {% endif %}
+
+    {% if user.profile.birth_date %}
+        <label for="birth_date">Birth Date:</label>
+        <p>{{ user.profile.birth_date }}</p>
+    {% endif %}
+
+    {% if user.profile.bio %}
+        <label for="bio">Bio:</label>
+        <p>{{ user.profile.bio }}</p>
+    {% endif %}
+
+    {% if user.profile.first_name %}
+        <label for="first_name">First Name:</label>
+        <p>{{ user.profile.first_name }}</p>
+    {% endif %}
+
+    {% if user.profile.last_name %}
+        <label for="last_name">Last Name:</label>
+        <p>{{ user.profile.last_name }}</p>
+    {% endif %}
+
+    <div class="edit-profile-link">
+        <a href="{% url 'edit_profile' %}">Edit Profile</a>
+    </div>
+  </div>
+
+</body>
+</html>

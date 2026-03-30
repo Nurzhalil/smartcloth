@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+     <link rel="stylesheet" href="static/registration/login.css">
+      <link rel="stylesheet" href="{% static 'header_and_footer/footer.css' %}">
+     <link rel="stylesheet" href="{% static 'header_and_footer/header.css' %}">
+    <title>Аутентификация</title>
+  </head>
+  <body>
+  {% include 'header_and_footer/header.html' %}
+<!--    <a href="{% url 'sign_up' %}">Регистрация</a>-->
+<!--    <a href="{% url 'login' %}">Логин</a>-->
+    <h1 class="logo">SMARTCLOTH</h1>
+    <form class= "login-form" action="" method="POST">
+      <h1 class="login-form-title">Аутентификация</h1>
+      {% csrf_token %}
+      {{form}}
+      <button type="submit">Войти</button>
+       <a href="{% url 'sign_up' %}" class="button">Регистрация</a>
+    </form>
+  {% include 'header_and_footer/footer.html' %}
+  </body>
+</html>
+

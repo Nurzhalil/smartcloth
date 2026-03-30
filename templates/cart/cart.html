@@ -1,0 +1,82 @@
+<!-- cart/templates/cart/cart.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'cart/cart.css' %}">
+    <link rel="stylesheet" href="{% static 'header_and_footer/header.css' %}">
+     <link rel="stylesheet" href="{% static 'header_and_footer/footer.css' %}">
+    <title>Корзина</title>
+</head>
+<body>
+ {% include 'header_and_footer/header.html' %}
+
+<h1 class="cart-h1 ">Корзина</h1>
+
+{% if cart_items %}
+    <table border="1">
+        <tr>
+            <th>Изображение</th>
+            <th>Продукт</th>
+            <th>Количество</th>
+            <th>Цена за единицу</th>
+            <th>Общая стоимость</th>
+            <th>Действия</th>
+        </tr>
+        {% for item in cart_items %}
+            <tr>
+                <td><img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" style="max-width: 100px;"></td>
+                <td>{{ item.product.name }}</td>
+                <td>
+                    <!-- Форма для уменьшения количества -->
+                    <form method="post" action="{% url 'cart' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="reduce_product_id" value="{{ item.product.id }}">
+                        <button class="cart-button" type="submit" name="action" value="reduce">-</button>
+                    </form>
+
+                    <!-- Отображение текущего количества товара -->
+                    {{ item.quantity }}
+
+                    <!-- Форма для увеличения количества -->
+                    <form method="post" action="{% url 'cart' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="increase_product_id" value="{{ item.product.id }}">
+                        <button class="cart-button" type="submit" name="action" value="increase">+</button>
+                    </form>
+                </td>
+                <td>${{ item.product.price }}</td>
+                <td>${{ item.total_price }}</td>
+                <td>
+                    <!-- Форма для удаления товара из корзины -->
+                    <form method="post" action="{% url 'cart' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="remove_product_id" value="{{ item.product.id }}">
+                        <button class="cart-button" type="submit" name="action" value="remove">Удалить</button>
+                    </form>
+                </td>
+                <td>
+                    <form method="post" action="{% url 'create_order' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="product_id" value="{{ item.product.id }}">
+                        <input type="hidden" name="quantity" value="{{ item.quantity }}">
+                        <button class="cart-button" type="submit">Оформить заказ</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        <tr>
+            <td colspan="5"><strong>Итого:</strong></td>
+            <td>${{ cart_total }}</td>
+        </tr>
+    </table>
+    <a class="cart-a" href="{% url 'product' %}">Продолжить покупки</a>
+{% else %}
+    <p>Ваша корзина пуста.</p>
+{% endif %}
+ {% include 'header_and_footer/footer.html' %}
+
+</body>
+</html>
